@@ -1,0 +1,52 @@
+## YAML Template.
+---
+name: Dependent Jobs Workflow 
+
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show build start message
+        run: echo "Building application..."
+
+      - name: Simulate build process
+        run: |
+          echo "Compiling source code..."
+          sleep 5
+          echo "Build completed."
+
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show test start message
+        run: echo "Running tests..."
+
+      - name: Simulate test execution
+        run: |
+          echo "Executing unit tests..."
+          sleep 5
+          echo "All tests passed."
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show deploy start message
+        run: echo "Deploying application..."
+
+      - name: Simulate deployment
+        run: |
+          echo "Uploading artifacts and deploying..."
+          sleep 5
+          echo "Deployment successful."
