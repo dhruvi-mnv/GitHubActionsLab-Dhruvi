@@ -1,0 +1,62 @@
+## YAML Template.
+---
+name: Multi-Platform Testing
+
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  ubuntu-job:
+    name: Ubuntu Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Print OS information
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          uname -a
+
+      - name: Create and display a file
+        run: |
+          echo "Hello from Ubuntu!" > os-info.txt
+          cat os-info.txt
+
+  windows-job:
+    name: Windows Job
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Print OS information
+        run: |
+          echo "Runner OS: $env:RUNNER_OS"
+          systeminfo
+
+      - name: Create and display a file
+        run: |
+          "Hello from Windows!" | Out-File -FilePath os-info.txt
+          Get-Content os-info.txt
+
+  macos-job:
+    name: macOS Job
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Print OS information
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          uname -a
+
+      - name: Create and display a file
+        run: |
+          echo "Hello from macOS!" > os-info.txt
+          cat os-info.txt
